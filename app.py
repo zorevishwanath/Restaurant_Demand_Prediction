@@ -5,12 +5,25 @@ import streamlit as st
 
 st.set_page_config(page_title="Food Demand Prediction", page_icon="🍲", layout="wide")
 
-st.markdown("""
+# name: (banner start, banner end, chart color, page background)
+THEMES = {
+    "🌅 Sunset Orange": ("#ff6b35", "#f7b32b", "#ff6b35", "#fff8f2"),
+    "🌿 Fresh Green": ("#11998e", "#38ef7d", "#11998e", "#f1fbf6"),
+    "🌊 Ocean Blue": ("#1a2980", "#26d0ce", "#1f77b4", "#f2f8fc"),
+    "🍇 Royal Purple": ("#5f2c82", "#e96d9a", "#7b3fa0", "#faf5fc"),
+    "🍓 Berry Red": ("#8e0e00", "#e65c5c", "#c0392b", "#fff5f5"),
+}
+start, end, accent, page = THEMES[st.sidebar.selectbox("🎨 Color theme", list(THEMES))]
+
+st.markdown(f"""
 <style>
-.banner {background: linear-gradient(90deg, #ff6b35, #f7b32b); padding: 1.5rem 2rem;
-         border-radius: 16px; color: white; margin-bottom: 1.2rem;}
-.banner h1 {color: white; margin: 0; padding: 0;}
-.banner p {margin: .3rem 0 0;}
+.stApp, [data-testid="stHeader"] {{background: {page}; color: #222;}}
+[data-testid="stSidebar"] {{background: white; border-right: 4px solid {accent};}}
+.stApp h2, .stApp h3, .stApp label, .stApp label p, [data-testid="stMetricValue"] {{color: #222;}}
+[data-testid="stMetric"] {{border-left: 6px solid {accent}; padding-left: .8rem;}}
+.banner {{background: linear-gradient(90deg, {start}, {end}); padding: 1.5rem 2rem;
+          border-radius: 16px; margin-bottom: 1.2rem;}}
+.banner h1, .banner p {{color: white; margin: 0; padding: 0;}}
 </style>
 <div class="banner"><h1>🍲 Food Demand Prediction</h1>
 <p>Plan your kitchen with machine learning forecasts for the coming weeks</p></div>
@@ -68,7 +81,7 @@ with c3.container(border=True):
 
 st.subheader("📈 Forecast for all coming weeks (planned prices)")
 forecast = pd.DataFrame({"Week": rows["week"], "Orders": predict(rows).round().astype(int)})
-st.bar_chart(forecast, x="Week", y="Orders", color="#ff6b35")
+st.bar_chart(forecast, x="Week", y="Orders", color=accent)
 
 with st.expander("See forecast table"):
     st.dataframe(forecast, hide_index=True, width="stretch")
