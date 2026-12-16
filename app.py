@@ -87,3 +87,16 @@ with st.expander("See forecast table"):
     st.dataframe(forecast, hide_index=True, width="stretch")
     st.download_button("⬇️ Download as CSV", forecast.to_csv(index=False),
                        f"forecast_{center}_{meal}.csv", "text/csv")
+
+# Best week for this meal
+best = forecast.loc[forecast["Orders"].idxmax()]
+st.success(f"🏆 Highest demand: week {best['Week']:.0f} with {best['Orders']:,.0f} orders")
+
+# Total for all weeks
+st.info(f"📦 Total expected orders: {forecast['Orders'].sum():,}")
+
+# Table and download
+with st.expander("📋 See forecast table"):
+    st.dataframe(forecast, hide_index=True)
+    st.download_button("⬇️ Download CSV", forecast.to_csv(index=False),
+                       "forecast.csv", "text/csv")
